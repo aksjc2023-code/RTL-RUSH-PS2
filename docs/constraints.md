@@ -5,8 +5,8 @@
 - **SystemVerilog Ban:** Strictly NO SystemVerilog constructs (`logic`, `always_ff`, `always_comb`, `always_latch`, `enum`, `struct`, `typedef`, `interface`, SV assertions).
 - **Compatibility Note (Icarus Verilog 0.9.7):** Avoid `$clog2` in synthesizable RTL (use explicit width parameters such as `TIMEOUT_WIDTH = 16`) so both synthesis tools and Icarus Verilog 0.9.7 compile cleanly without warnings or errors.
 
-## 2. `vf-rtl` Coding Style & Design Rules
-Derived from `.agents/skills/vf-rtl/coding_style.md` and `.agents/skills/vf-rtl/design_rules.md`:
+## 2. RTL Coding Style & Design Rules
+Standard synthesizable Verilog-2001 hardware design rules enforced across all modules:
 
 1. **File Wrapper & Modularity:**
    - Every RTL file begins with:

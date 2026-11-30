@@ -126,9 +126,6 @@ module tb_ps2_sync_edge;
         // ---------------------------------------------------------------------
         // Test 1: Reset & Idle-High Stability
         // ---------------------------------------------------------------------
-        ps2_clk_i  = 1'b1;
-        ps2_data_i = 1'b1;
-        rst        = 1'b1;
         repeat (3) @(posedge clk);
         #1;
         rst = 1'b0;
@@ -186,8 +183,7 @@ module tb_ps2_sync_edge;
         fall_pulse_count = 0;
         ps2_data_i = 1'b1;
         ps2_clk_i  = 1'b1;
-        repeat (4) @(posedge clk);
-        @(posedge clk);
+        repeat (5) @(posedge clk);
         #5;
         ps2_clk_i  = 1'b0;
         ps2_data_i = 1'b0;

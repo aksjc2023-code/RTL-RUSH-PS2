@@ -27,7 +27,7 @@ The receiver is cleanly partitioned into three single-responsibility sub-modules
 
 ### 2.3 Three-State `ps2_frame_rx` FSM & Finalize-State Invariant
 - `ps2_frame_rx` uses `ST_IDLE` -> `ST_RECV` -> `ST_CHECK` rather than validating combinationally on the 11th edge.
-- **Why:** Checking `shift_reg[10:0]` inside `ST_CHECK` strictly adheres to `vf-rtl`'s **Finalize-State Invariant** (outputs and validation read purely registered `_reg` values, never `_next` wires), eliminates long combinational paths from `ps2_data_sync_i` through the 9-input XOR parity tree, and guarantees clean 1-cycle registered `frame_valid_o` / `frame_error_o` pulses.
+- **Why:** Checking `shift_reg[10:0]` inside `ST_CHECK` strictly adheres to the **Finalize-State Invariant** (outputs and validation read purely registered `_reg` values, never `_next` wires), eliminates long combinational paths from `ps2_data_sync_i` through the 9-input XOR parity tree, and guarantees clean 1-cycle registered `frame_valid_o` / `frame_error_o` pulses.
 
 ### 2.4 Error-Triggered Prefix Clearing & Malformed Prefix Handling
 - When `frame_error_i` is pulsed, `ps2_event_decoder` immediately returns to `ST_NORMAL`, clearing any pending `F0`, `E0`, or `E0 F0` state and asserting `error_o` for 1 cycle.

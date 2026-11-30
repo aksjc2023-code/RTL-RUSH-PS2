@@ -3,22 +3,27 @@
 ## 1. Project Directory Layout
 ```text
 RTL RUSH/
-├── requirement.md              # Functional & test specification (essential + bonus)
-├── constraints.md              # HDL, coding-style, timing, and toolchain rules
-├── design_intent.md            # Architectural rationale & Interface Lock policy
+├── .gitignore                      # Excludes .agents/, *.vvp, and raw *.vcd dumps
+├── README.md                       # Project overview, run commands & test summary
+├── PS2_Keyboard_Receiver_Plan.pptx # 8-slide project plan & team split deck
 ├── docs/
-│   └── architecture.md         # This blueprint: hierarchy, ports, FSMs, checklist
-├── rtl/                        # Synthesizable Verilog-2001 modules (Parts 1–4)
-│   ├── ps2_sync_edge.v         # Part 1
-│   ├── ps2_frame_rx.v          # Part 2
-│   ├── ps2_event_decoder.v     # Part 3
-│   └── ps2_keyboard_rx_top.v   # Part 4
-├── tb/                         # Self-checking Verilog testbenches (Parts 1–3, 5)
-│   ├── tb_ps2_sync_edge.v      # Part 1
-│   ├── tb_ps2_frame_rx.v       # Part 2
-│   ├── tb_ps2_event_decoder.v  # Part 3
-│   └── tb_ps2_keyboard_rx_top.v# Part 5
-└── logs/                       # Simulation traces, VCD waveforms, lint logs
+│   ├── requirement.md              # Functional & test specification (essential + bonus)
+│   ├── constraints.md              # HDL, coding-style, timing, and toolchain rules
+│   ├── design_intent.md            # Architectural rationale & Interface Lock policy
+│   ├── architecture.md             # This blueprint: hierarchy, ports, FSMs, checklist
+│   ├── waveforms_verified.png      # Rendered simulation waveform proof from VCD
+│   └── RTL_RUSH_PS2_Final.pdf      # 6-page architecture & verified waveform deck
+├── rtl/                            # Synthesizable Verilog-2001 modules (Parts 1–4)
+│   ├── ps2_sync_edge.v             # Part 1
+│   ├── ps2_frame_rx.v              # Part 2
+│   ├── ps2_event_decoder.v         # Part 3
+│   └── ps2_keyboard_rx_top.v       # Part 4
+├── tb/                             # Self-checking Verilog testbenches (Parts 1–3, 5)
+│   ├── tb_ps2_sync_edge.v          # Part 1
+│   ├── tb_ps2_frame_rx.v           # Part 2
+│   ├── tb_ps2_event_decoder.v      # Part 3
+│   └── tb_ps2_keyboard_rx_top.v    # Part 5
+└── logs/                           # Simulation logs & generated waveform dumps
 ```
 
 ---

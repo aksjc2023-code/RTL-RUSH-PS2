@@ -1,13 +1,13 @@
-# Internal AI / IDE files
+# Internal AI / IDE skill metadata
 .agents/
 
-# Compiled Icarus Verilog binaries & large raw VCD dumps
-logs/*.vvp
-logs/*.vcd
+# Compiled Icarus Verilog simulation binaries & raw VCD dumps
 *.vvp
+logs/*.vvp
 *.vcd
+logs/*.vcd
 
-# OS & Office temp files
+# OS & Office temporary files
 Thumbs.db
 .DS_Store
 ~$*.pptx

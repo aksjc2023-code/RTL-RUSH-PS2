@@ -111,9 +111,7 @@ module ps2_frame_rx #(
                 end else begin
                     frame_error_next = 1'b1;
                 end
-                bit_cnt_next     = 4'd0;
-                timeout_cnt_next = TIMEOUT_ZERO;
-                state_next       = ST_IDLE;
+                state_next = ST_IDLE;
             end
 
             default: begin

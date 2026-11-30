@@ -126,7 +126,6 @@ module ps2_event_decoder (
                     end else if (frame_data_i == SC_EXTENDED) begin
                         state_next = ST_EXTENDED;
                     end else begin
-                        state_next       = ST_NORMAL;
                         event_valid_next = 1'b1;
                         scan_code_next   = frame_data_i;
                         is_release_next  = 1'b0;
@@ -137,11 +136,9 @@ module ps2_event_decoder (
                 end
 
                 ST_BREAK: begin
-                    if (frame_data_i == SC_BREAK) begin
-                        state_next = ST_BREAK;
-                    end else if (frame_data_i == SC_EXTENDED) begin
+                    if (frame_data_i == SC_EXTENDED) begin
                         state_next = ST_EXTENDED;
-                    end else begin
+                    end else if (frame_data_i != SC_BREAK) begin
                         state_next       = ST_NORMAL;
                         event_valid_next = 1'b1;
                         scan_code_next   = frame_data_i;
@@ -155,9 +152,7 @@ module ps2_event_decoder (
                 ST_EXTENDED: begin
                     if (frame_data_i == SC_BREAK) begin
                         state_next = ST_EXT_BREAK;
-                    end else if (frame_data_i == SC_EXTENDED) begin
-                        state_next = ST_EXTENDED;
-                    end else begin
+                    end else if (frame_data_i != SC_EXTENDED) begin
                         state_next       = ST_NORMAL;
                         event_valid_next = 1'b1;
                         scan_code_next   = frame_data_i;
@@ -169,11 +164,9 @@ module ps2_event_decoder (
                 end
 
                 ST_EXT_BREAK: begin
-                    if (frame_data_i == SC_BREAK) begin
-                        state_next = ST_EXT_BREAK;
-                    end else if (frame_data_i == SC_EXTENDED) begin
+                    if (frame_data_i == SC_EXTENDED) begin
                         state_next = ST_EXTENDED;
-                    end else begin
+                    end else if (frame_data_i != SC_BREAK) begin
                         state_next       = ST_NORMAL;
                         event_valid_next = 1'b1;
                         scan_code_next   = frame_data_i;

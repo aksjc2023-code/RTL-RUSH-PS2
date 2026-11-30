@@ -1,6 +1,6 @@
-# PS/2 Keyboard Receiver (RTL RUSH 2026 — Problem 02)
+# PS/2 Keyboard Receiver 
 
-A clean, modular, synthesizable **IEEE 1364-2001 (Verilog-2005)** PS/2 Scan Code Set 2 keyboard receiver implementing all mandatory requirements plus the **`E0`-prefixed arrow-key bonus**.
+A clean, modular, synthesizable **IEEE 1364-2001 (Verilog-2005)** PS/2 Scan Code keyboard receiver implementing all mandatory requirements plus the **`E0`-prefixed arrow-key bonus**.
 
 ---
 
